@@ -1,17 +1,14 @@
-%define libselinuxver 2.8-1
-%define libsepolver 2.8-1
+%define libselinuxver 2.9-1
+%define libsepolver 2.9-1
 
 Summary: SELinux policy compiler
 Name: checkpolicy
-Version: 2.8
-Release: 2%{?dist}
+Version: 2.9
+Release: 1%{?dist}
 License: GPLv2
-Source: https://raw.githubusercontent.com/wiki/SELinuxProject/selinux/files/releases/20180524/checkpolicy-2.8.tar.gz
-# download https://raw.githubusercontent.com/fedora-selinux/scripts/master/selinux/make-fedora-selinux-patch.sh
-# run:
-# $ VERSION=2.8 ./make-fedora-selinux-patch.sh checkpolicy
-# HEAD 2b4b29f00e5f0746ff10e09686a23c6e96a11d5f
-Patch1: checkpolicy-fedora.patch
+Source: https://github.com/SELinuxProject/selinux/releases/download/20190315/checkpolicy-2.9.tar.gz
+# git format-patch 20190315 -- checkpolicy
+# i=1; for j in 00*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
 Conflicts: selinux-policy-base < 3.13.1-138
 BuildRequires: gcc
 BuildRequires: byacc bison flex flex-static libsepol-static >= %{libsepolver} libselinux-devel  >= %{libselinuxver} 
@@ -34,10 +31,11 @@ Only required for building policies.
 %autosetup -p 1 -n checkpolicy-%{version}
 
 %build
-make clean
-make LIBDIR="%{_libdir}" CFLAGS="%{optflags}" LDFLAGS="$RPM_LD_FLAGS"
+%set_build_flags
+
+make LIBDIR="%{_libdir}"
 cd test
-make LIBDIR="%{_libdir}" CFLAGS="%{optflags}" LDFLAGS="$RPM_LD_FLAGS"
+make LIBDIR="%{_libdir}"
 
 %install
 mkdir -p ${RPM_BUILD_ROOT}%{_bindir}
@@ -52,10 +50,15 @@ install test/dispol ${RPM_BUILD_ROOT}%{_bindir}/sedispol
 %{_bindir}/checkmodule
 %{_mandir}/man8/checkpolicy.8.gz
 %{_mandir}/man8/checkmodule.8.gz
+%{_mandir}/ru/man8/checkpolicy.8.gz
+%{_mandir}/ru/man8/checkmodule.8.gz
 %{_bindir}/sedismod
 %{_bindir}/sedispol
 
 %changelog
+* Mon Mar 25 2019 Petr Lautrbach <plautrba@redhat.com> - 2.9-1
+- SELinux userspace 2.9 release
+
 * Sun Dec 16 2018 Petr Lautrbach <plautrba@redhat.com> - 2.8-2
 - destroy the class datum if it fails to initialize
 
