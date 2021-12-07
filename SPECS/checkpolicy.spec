@@ -1,33 +1,17 @@
-%define libselinuxver 3.2-5
-%define libsepolver 3.2-3
+%define libselinuxver 3.3-1
+%define libsepolver 3.3-1
 
 Summary: SELinux policy compiler
 Name: checkpolicy
-Version: 3.2
-Release: 4%{?dist}
+Version: 3.3
+Release: 1%{?dist}
 License: GPLv2
-Source0: https://github.com/SELinuxProject/selinux/releases/download/3.2/checkpolicy-3.2.tar.gz
+Source0: https://github.com/SELinuxProject/selinux/releases/download/3.3/checkpolicy-3.3.tar.gz
 # $ git clone https://github.com/fedora-selinux/selinux.git
 # $ cd selinux
-# $ git format-patch -N 3.2 -- checkpolicy
+# $ git format-patch -N 3.3 -- checkpolicy
 # $ i=1; for j in 00*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
 # Patch list start
-Patch0001: 0001-libsepol-checkpolicy-Set-user-roles-using-role-value.patch
-Patch0002: 0002-checkpolicy-Do-not-automatically-upgrade-when-using-.patch
-Patch0003: 0003-checkpolicy-silence-Wextra-semi-stmt-warning.patch
-Patch0004: 0004-checkpolicy-pass-CFLAGS-at-link-stage.patch
-Patch0005: 0005-checkpolicy-drop-pipe-compile-option.patch
-Patch0006: 0006-checkpolicy-simplify-assignment.patch
-Patch0007: 0007-checkpolicy-drop-dead-condition.patch
-Patch0008: 0008-checkpolicy-use-correct-format-specifier-for-unsigne.patch
-Patch0009: 0009-checkpolicy-follow-declaration-after-statement.patch
-Patch0010: 0010-checkpolicy-remove-dead-assignments.patch
-Patch0011: 0011-checkpolicy-check-before-potential-NULL-dereference.patch
-Patch0012: 0012-checkpolicy-avoid-potential-use-of-uninitialized-var.patch
-Patch0013: 0013-checkpolicy-drop-redundant-cast-to-the-same-type.patch
-Patch0014: 0014-checkpolicy-parse_util-drop-unused-declaration.patch
-Patch0015: 0015-checkpolicy-test-mark-file-local-functions-static.patch
-Patch0016: 0016-checkpolicy-mark-read-only-parameters-in-policy-defi.patch
 # Patch list end
 BuildRequires: gcc
 BuildRequires: make
@@ -77,6 +61,15 @@ install test/dispol ${RPM_BUILD_ROOT}%{_bindir}/sedispol
 %{_bindir}/sedispol
 
 %changelog
+* Fri Oct 22 2021 Petr Lautrbach <plautrba@redhat.com> - 3.3-1
+- SELinux userspace 3.3 release
+
+* Mon Oct 11 2021 Petr Lautrbach <plautrba@redhat.com> - 3.3-0.rc3.1
+- SELinux userspace 3.3-rc3 release
+
+* Wed Sep 29 2021 Petr Lautrbach <plautrba@redhat.com> - 3.3-0.rc2.1
+- SELinux userspace 3.3-rc2 release
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 3.2-4
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
