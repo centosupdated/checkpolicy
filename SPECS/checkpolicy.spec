@@ -1,15 +1,15 @@
-%define libselinuxver 3.3-1
-%define libsepolver 3.3-1
+%define libselinuxver 3.4-1
+%define libsepolver 3.4-1
 
 Summary: SELinux policy compiler
 Name: checkpolicy
-Version: 3.3
+Version: 3.4
 Release: 1%{?dist}
 License: GPLv2
-Source0: https://github.com/SELinuxProject/selinux/releases/download/3.3/checkpolicy-3.3.tar.gz
+Source0: https://github.com/SELinuxProject/selinux/releases/download/3.4/checkpolicy-3.4.tar.gz
 # $ git clone https://github.com/fedora-selinux/selinux.git
 # $ cd selinux
-# $ git format-patch -N 3.3 -- checkpolicy
+# $ git format-patch -N 3.4 -- checkpolicy
 # $ i=1; for j in 00*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
 # Patch list start
 # Patch list end
@@ -61,6 +61,9 @@ install test/dispol ${RPM_BUILD_ROOT}%{_bindir}/sedispol
 %{_bindir}/sedispol
 
 %changelog
+* Fri May 20 2022 Petr Lautrbach <plautrba@redhat.com> - 3.4-1
+- SELinux userspace 3.4 release
+
 * Fri Oct 22 2021 Petr Lautrbach <plautrba@redhat.com> - 3.3-1
 - SELinux userspace 3.3 release
 
